@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Ciocnirea corpurilor</title>
+<meta name="claude:search" content="Site educațional de fizică despre ciocnirea a două corpuri: conservarea impulsului, ciocniri elastice și inelastice. Include un simulator interactiv cu mase, viteze și coeficient de restituire. Aspect modern, cu pagini de navigare ca într-un proiect de atestat.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14213d;--mute:#5a6785;--a:#ff5d3a;--b:#1f7aec;--line:#dbe3f0;--hero:linear-gradient(135deg,#14213d,#27407a);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1222;--card:#151e36;--ink:#eaf0ff;--mute:#9aa8c7;--line:#26324f;--hero:linear-gradient(135deg,#0a1226,#1a2f66);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1222;--card:#151e36;--ink:#eaf0ff;--mute:#9aa8c7;--line:#26324f;--hero:linear-gradient(135deg,#0a1226,#1a2f66);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--hero);display:flex;gap:4px;padding:10px 14px;overflow-x:auto;align-items:center}
+nav b{color:#fff;margin-right:auto;white-space:nowrap;font-size:18px;letter-spacing:.3px}
+nav a{color:#c9d6f5;text-decoration:none;padding:8px 14px;border-radius:999px;white-space:nowrap;font-size:15px}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.14);color:#fff;outline:none}
+nav a.on{background:var(--a);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:28px 18px 60px}
+section{display:none}section.on,section:target{display:block}main:not(:has(:target)) #acasa{display:block}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 14px;font-weight:800}
+h2{font-size:28px;margin:0 0 12px}h3{margin:0 0 6px}
+p{max-width:70ch}.mute{color:var(--mute)}
+.hero{background:var(--hero);color:#fff;border-radius:22px;padding:34px 26px 10px;overflow:hidden}
+.hero p{color:#c9d6f5}
+.btn{display:inline-block;background:var(--a);color:#fff;border:0;padding:12px 22px;border-radius:12px;font:600 16px inherit;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;border:2px solid var(--b);color:var(--b)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.f{font:600 19px "Cambria Math","Times New Roman",serif;background:var(--bg);border-left:4px solid var(--a);padding:10px 14px;border-radius:8px;margin:12px 0;overflow-x:auto}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+canvas{width:100%;height:210px;display:block;border-radius:12px;background:var(--bg)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 20px;margin:14px 0}
+label{display:block;font-size:15px;color:var(--mute)}label output{color:var(--ink);font-weight:700;float:right}
+input[type=range]{width:100%;accent-color:var(--a)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.res div{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:15px}
+.res b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+#bg{display:none;background:none;border:0;width:46px;height:46px;position:relative;z-index:10;cursor:pointer;flex-direction:column;justify-content:center;gap:6px;padding:10px;text-decoration:none}
+#links a.cl{display:none}
+#bg i{display:block;height:3px;background:#fff;border-radius:3px;transition:.35s}
+#bg.x i:nth-child(1){transform:translateY(9px) rotate(45deg)}
+#bg.x i:nth-child(2){opacity:0}
+#bg.x i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+#links{display:flex;gap:4px}
+nav b{position:relative;z-index:12}
+.hero{background-size:220% 220%;animation:flow 14s ease infinite}
+@keyframes flow{50%{background-position:100% 100%}}
+@keyframes in{from{opacity:0;transform:translateY(20px)}}
+section.on{animation:in .5s ease}
+section.on .card{animation:in .6s ease backwards}
+section.on .card:nth-child(2){animation-delay:.12s}section.on .card:nth-child(3){animation-delay:.24s}
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(31,122,236,.18)}
+.b1{animation:r 4.5s ease-in-out infinite}.b2{animation:bl 4.5s ease-in-out infinite}
+@keyframes r{0%{transform:translateX(0)}40%{transform:translateX(200px)}100%{transform:translateX(150px)}}
+@keyframes bl{0%,40%{transform:translateX(0)}100%{transform:translateX(250px)}}
+.fl{transform-box:fill-box;transform-origin:center;animation:fx 4.5s ease-out infinite;opacity:0}
+@keyframes fx{0%,38%{opacity:0;transform:translate(95px,45px) scale(0)}42%{opacity:1;transform:translate(95px,45px) scale(1.6)}60%,100%{opacity:0;transform:translate(95px,45px) scale(2.2)}}
+@media(max-width:760px){
+nav{overflow:visible}#bg{display:flex}
+h1{font-size:32px}.hero{padding:26px 18px 6px}main{padding:20px 14px 50px}
+#links{position:fixed;inset:0;background:var(--hero);flex-direction:column;justify-content:center;gap:8px;padding:80px 26px;z-index:11;visibility:hidden;clip-path:circle(0 at calc(100% - 34px) 34px);transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+#links:target{visibility:visible;clip-path:circle(150% at calc(100% - 34px) 34px);transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s}
+#links a{font-size:27px;font-weight:700;padding:12px 18px;border-radius:16px;opacity:0;transform:translateX(-36px);transition:opacity .4s,transform .4s}
+#links:target a{opacity:1;transform:none}
+#links a.cl{display:block;position:absolute;top:12px;right:14px;font-size:30px;padding:6px 14px}
+#links:target a:nth-child(1){transition-delay:.25s}#links:target a:nth-child(2){transition-delay:.32s}#links:target a:nth-child(3){transition-delay:.39s}#links:target a:nth-child(4){transition-delay:.46s}#links:target a:nth-child(5){transition-delay:.53s}#links:target a:nth-child(6){transition-delay:.6s}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fl{opacity:0}}
+</style>
+</head>
+<body>
+<nav aria-label="Navigare">
+<b>Ciocnirea corpurilor</b>
+<a id="bg" href="#links" aria-label="Deschide meniul"><i></i><i></i><i></i></a>
+<div id="links"><a href="#acasa">Acasă</a><a href="#introducere">Introducere</a><a href="#tipuri">Tipuri de ciocniri</a><a href="#simulator">Simulator</a><a href="#realizatori">Realizatori</a><a href="#confidentialitate">Confidențialitate</a><a class="cl" href="#acasa" aria-label="Închide meniul">✕</a></div>
+</nav>
+<main>
+
+<section id="acasa">
+<div class="hero">
+<h1>Ce se întâmplă când două corpuri se ciocnesc?</h1>
+<p>De la bile de biliard la accidente auto și particule din acceleratoare: toate respectă aceleași legi. Descoperă-le și încearcă singur.</p>
+<p><a class="btn" href="#simulator">Deschide simulatorul</a> &nbsp;<a class="btn alt" style="color:#fff;border-color:#fff" href="#introducere">Citește introducerea</a></p>
+<svg viewBox="0 0 800 190" role="img" aria-label="Două bile în mișcare, una se apropie de cealaltă" style="width:100%;height:auto;margin-top:10px">
+<defs><radialGradient id="g1" cx="35%" cy="30%"><stop offset="0" stop-color="#ffb199"/><stop offset="1" stop-color="#ff5d3a"/></radialGradient>
+<radialGradient id="g2" cx="35%" cy="30%"><stop offset="0" stop-color="#a8d0ff"/><stop offset="1" stop-color="#1f7aec"/></radialGradient></defs>
+<line x1="0" y1="150" x2="800" y2="150" stroke="#ffffff33" stroke-width="2"/>
+<g stroke="#ffb199" stroke-width="4" stroke-linecap="round" opacity=".6"><line x1="40" y1="95" x2="140" y2="95"/><line x1="70" y1="115" x2="150" y2="115"/><line x1="60" y1="75" x2="130" y2="75"/></g>
+<circle class="b1" cx="230" cy="100" r="50" fill="url(#g1)"/>
+<circle class="b2" cx="520" cy="110" r="40" fill="url(#g2)"/>
+<g stroke="#a8d0ff" stroke-width="4" stroke-linecap="round" opacity=".6"><line x1="640" y1="110" x2="700" y2="110"/><line x1="650" y1="128" x2="720" y2="128"/></g>
+<g fill="#ffd166" class="fl"><path d="M375 40l8 22 22 4-18 14 6 22-18-13-18 13 6-22-18-14 22-4z" opacity=".95"/></g>
+<text x="400" y="180" text-anchor="middle" fill="#c9d6f5" font-size="15">ciocnire elastică, în buclă</text>
+</svg>
+</div>
+<div class="grid">
+<div class="card"><h3>Învață</h3><p class="mute">Impulsul, energia și cele două mari tipuri de ciocniri, explicate scurt.</p></div>
+<div class="card"><h3>Experimentează</h3><p class="mute">Schimbi masele și vitezele și vezi rezultatul imediat.</p></div>
+<div class="card"><h3>Verifică</h3><p class="mute">Simulatorul calculează impulsul și energia înainte și după.</p></div>
+</div>
+</section>
+
+<section id="introducere">
+<h2>Introducere</h2>
+<p>O <b>ciocnire</b> este o interacțiune de scurtă durată între două corpuri, în care ele își schimbă vitezele. Forțele dintre corpuri sunt foarte mari, dar acționează doar o fracțiune de secundă.</p>
+<div class="grid">
+<div class="card"><h3>Impulsul</h3><p class="mute">Mărimea care măsoară „cantitatea de mișcare” a unui corp.</p><div class="f">p = m · v</div><p class="mute">m = masa (kg), v = viteza (m/s). Se măsoară în kg·m/s.</p></div>
+<div class="card"><h3>Legea conservării impulsului</h3><p class="mute">Într-un sistem izolat, impulsul total nu se schimbă prin ciocnire.</p><div class="f">m₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′</div></div>
+<div class="card"><h3>Energia cinetică</h3><p class="mute">Energia pe care o are un corp datorită mișcării lui.</p><div class="f">Eᶜ = m · v² / 2</div><p class="mute">Spre deosebire de impuls, aceasta nu se conservă întotdeauna.</p></div>
+</div>
+<p>Exemple din viața reală: biliardul, pendulul lui Newton, tamponarea a două mașini, lovirea mingii cu racheta, ciocnirea particulelor în acceleratoare.</p>
+</section>
+
+<section id="tipuri">
+<h2>Tipuri de ciocniri</h2>
+<div class="grid">
+<div class="card"><h3 style="color:var(--b)">Ciocnirea elastică</h3><p class="mute">Corpurile se despart după ciocnire. Se conservă și impulsul, și energia cinetică.</p>
+<div class="f">v₁′ = ((m₁−m₂)v₁ + 2m₂v₂) / (m₁+m₂)</div><div class="f">v₂′ = ((m₂−m₁)v₂ + 2m₁v₁) / (m₁+m₂)</div>
+<p class="mute">Exemplu: bile de biliard, pendulul lui Newton (aproximativ).</p></div>
+<div class="card"><h3 style="color:var(--a)">Ciocnirea inelastică</h3><p class="mute">O parte din energia cinetică se transformă în căldură, sunet sau deformare. Impulsul se conservă.</p>
+<p class="mute">Exemplu: două mașini care se lovesc și se deformează.</p></div>
+<div class="card"><h3>Perfect inelastică</h3><p class="mute">Corpurile rămân lipite și se mișcă împreună. Pierderea de energie este maximă.</p>
+<div class="f">v′ = (m₁v₁ + m₂v₂) / (m₁ + m₂)</div></div>
+</div>
+<div class="card"><h3>Coeficientul de restituire e</h3><p class="mute">Spune cât de „elastică” este ciocnirea. Este raportul dintre viteza relativă de îndepărtare și cea de apropiere.</p>
+<div class="tbl"><table><tr><th>Valoare</th><th>Tip de ciocnire</th></tr><tr><td>e = 1</td><td>perfect elastică</td></tr><tr><td>0 &lt; e &lt; 1</td><td>inelastică</td></tr><tr><td>e = 0</td><td>perfect inelastică (corpurile rămân lipite)</td></tr></table></div></div>
+</section>
+
+<section id="simulator">
+<h2>Simulator</h2>
+<p id="nj" class="card">Simulatorul nu pornește? Aplicația ta blochează scripturile. Deschide pagina direct în Chrome sau Safari, sau folosește linkul online.</p>
+<p class="mute">Alege masele, vitezele și coeficientul e, apoi apasă „Pornește”. Viteza pozitivă înseamnă mișcare spre dreapta.</p>
+<div class="sim">
+<canvas id="cv" aria-label="Simulare cu două corpuri care se ciocnesc"></canvas>
+<div class="ctl">
+<label>Masa corpului 1 (kg)<output id="o1"></output><input id="m1" type="range" min="1" max="10" step="1" value="4"></label>
+<label>Masa corpului 2 (kg)<output id="o2"></output><input id="m2" type="range" min="1" max="10" step="1" value="2"></label>
+<label>Viteza corpului 1 (m/s)<output id="o3"></output><input id="v1" type="range" min="-5" max="5" step="0.5" value="3"></label>
+<label>Viteza corpului 2 (m/s)<output id="o4"></output><input id="v2" type="range" min="-5" max="5" step="0.5" value="-1"></label>
+<label>Coeficient de restituire e<output id="o5"></output><input id="e" type="range" min="0" max="1" step="0.05" value="1"></label>
+</div>
+<div class="row"><button class="btn" id="go">Pornește</button><button class="btn alt" id="rs">Resetează</button>
+<button class="btn alt" id="pe">Elastică (e=1)</button><button class="btn alt" id="pi">Lipite (e=0)</button></div>
+<div class="res" aria-live="polite">
+<div><b>ÎNAINTE · impuls total</b><span id="pb">–</span></div>
+<div><b>DUPĂ · impuls total</b><span id="pa">–</span></div>
+<div><b>ÎNAINTE · energie cinetică</b><span id="eb">–</span></div>
+<div><b>DUPĂ · energie cinetică</b><span id="ea">–</span></div>
+<div><b>Viteze după ciocnire</b><span id="vf">–</span></div>
+<div><b>Energie pierdută</b><span id="lo">–</span></div>
+</div>
+</div>
+</section>
+
+<section id="realizatori">
+<h2>Realizatori</h2>
+<div class="grid">
+<div class="card"><h3>Elev</h3><p>Bobirla Davide Petru<br><span class="mute">Clasa: ____ · Școala: ____</span></p></div>
+<div class="card"><h3>Profesor coordonator</h3><p>Dumitru Stoicescu<br><span class="mute">Vă mulțumim pentru timpul acordat!</span></p></div>
+</div>
+</section>
+
+<section id="confidentialitate">
+<h2>Confidențialitate</h2>
+<h3>Drepturi de autor</h3>
+<p>Acest site are scop educațional și a fost realizat pentru proiectul de atestat. Conține informații de fizică general cunoscute, însă forma de prezentare și simulatorul sunt creația autorului. Site-ul nu colectează date personale.</p>
+</section>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+// navigare prin hash
+function route(){const h=(location.hash||'#acasa').slice(1);if(h==='links')return;const ids=['acasa','introducere','tipuri','simulator','realizatori','confidentialitate'];const s=ids.includes(h)?h:'acasa';
+document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id===s));
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+s));
+if(s==='simulator')setTimeout(reset,0);scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+// simulator
+const cv=$('cv'),cx=cv.getContext('2d');let S,raf;
+const g=n=>+$(n).value,f=(x,d=2)=>(Math.round(x*10**d)/10**d).toString().replace('.',',');
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function labels(){['m1','m2','v1','v2','e'].forEach((k,i)=>$('o'+(i+1)).textContent=f(g(k))+(k[0]=='m'?' kg':k=='e'?'':' m/s'))}
+function EC(m,v){return .5*m*v*v}
+function reset(){cancelAnimationFrame(raf);labels();
+const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);
+const W=r.width,m1=g('m1'),m2=g('m2');
+S={W,H:r.height,m1,m2,v1:g('v1'),v2:g('v2'),w1:26+m1*5,w2:26+m2*5,x1:W*.18,x2:W*.7,hit:false,run:false,t:0,done:false,fx:[]};
+const p=m1*S.v1+m2*S.v2;
+$('pb').textContent=f(p)+' kg·m/s';$('eb').textContent=f(EC(m1,S.v1)+EC(m2,S.v2))+' J';
+['pa','ea','vf','lo'].forEach(i=>$(i).textContent='–');draw()}
+function draw(){const{W,H}=S;cx.clearRect(0,0,W,H);
+cx.strokeStyle=css('--line');cx.lineWidth=3;cx.beginPath();cx.moveTo(0,H-40);cx.lineTo(W,H-40);cx.stroke();
+box(S.x1,S.w1,css('--a'),'1',S.m1,S.v1);box(S.x2,S.w2,css('--b'),'2',S.m2,S.v2);
+S.fx=S.fx.filter(p=>p.l>0);S.fx.forEach(p=>{p.x+=p.vx*.016;p.y+=p.vy*.016;p.l-=.03;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle='#ffb703';cx.beginPath();cx.arc(p.x,p.y,3,0,6.28);cx.fill()});cx.globalAlpha=1}
+function spark(){const y=S.H-40-Math.max(S.w1,S.w2)/2,x=S.x1+S.w1;for(let i=0;i<24;i++){const a=Math.random()*6.28,s=60+Math.random()*170;S.fx.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1})}}
+function box(x,w,c,n,m,v){const y=S.H-40-w;cx.fillStyle=c;cx.beginPath();cx.roundRect(x,y,w,w,8);cx.fill();
+cx.fillStyle='#fff';cx.font='700 15px sans-serif';cx.textAlign='center';cx.fillText(n,x+w/2,y+w/2+5);
+cx.fillStyle=css('--ink');cx.font='13px sans-serif';cx.fillText(f(v)+' m/s '+(v>0?'→':v<0?'←':''),x+w/2,y-8)}
+function step(t){if(!S.run&&!S.fx.length)return;const dt=Math.min(.03,(t-S.t)/1000||.016);S.t=t;const k=60;
+if(S.run){S.x1+=S.v1*k*dt;S.x2+=S.v2*k*dt}
+if(!S.hit&&S.x1+S.w1>=S.x2&&S.v1>S.v2){S.hit=true;spark();const{m1,m2,v1,v2}=S,e=g('e'),p=m1*v1+m2*v2;
+S.v1=(p+m2*e*(v2-v1))/(m1+m2);S.v2=(p+m1*e*(v1-v2))/(m1+m2);
+if(e===0){S.v1=S.v2=p/(m1+m2)}
+const eb=EC(m1,v1)+EC(m2,v2),ea=EC(m1,S.v1)+EC(m2,S.v2);
+$('pa').textContent=f(m1*S.v1+m2*S.v2)+' kg·m/s';$('ea').textContent=f(ea)+' J';
+$('vf').textContent='v₁′ = '+f(S.v1)+' · v₂′ = '+f(S.v2)+' m/s';$('lo').textContent=f(Math.max(0,eb-ea))+' J'}
+if(S.x1+S.w1>S.W+40||S.x2<-40||S.x2>S.W+200||S.x1<-200)S.run=false;
+draw();if(S.run||S.fx.length)raf=requestAnimationFrame(step)}
+$('go').onclick=()=>{reset();S.run=true;S.t=performance.now();raf=requestAnimationFrame(step)};
+$('rs').onclick=reset;
+$('pe').onclick=()=>{$('e').value=1;reset()};$('pi').onclick=()=>{$('e').value=0;reset()};
+['m1','m2','v1','v2','e'].forEach(k=>$(k).addEventListener('input',reset));
+addEventListener('resize',()=>{if(S&&!S.run)reset()});
+$('nj').hidden=true;
+route();
+</script>
+</body>
+</html>
